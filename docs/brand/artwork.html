@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Orangepost artwork</title>
+<style>
+  @font-face { font-family: Geist; src: url(../../site/assets/geist.woff2); font-weight: 100 900 }
+  @font-face { font-family: Mono; src: url(../../site/assets/geist-mono.woff2); font-weight: 100 900 }
+  * { box-sizing: border-box }
+  body { margin: 0; color: #191814; font-family: Geist, sans-serif }
+  article {
+    position: relative;
+    width: 1200px;
+    height: 496px;
+    overflow: hidden;
+    background: radial-gradient(circle, #60422022 .9px, transparent 1.3px) 0 0 / 16px 16px, #faf8f1;
+  }
+  article::after {
+    content: ""; position: absolute; inset: auto 0 0; height: 14px;
+    background: repeating-linear-gradient(-55deg, #ff601f 0 21px, transparent 21px 40px);
+  }
+  header, .word, .line { display: flex; align-items: center }
+  header { justify-content: space-between; margin: 30px 64px 0 }
+  .word { font-size: 41px; letter-spacing: -.055em; font-weight: 770; gap: 10px }
+  .word img { width: 61px }
+  .tag { font: 550 17px Mono, monospace; letter-spacing: .05em }
+  h1 { text-align: center; font-size: 97px; line-height: .99; margin: 10px 0 0; letter-spacing: -.05em; font-weight: 775 }
+  .line { justify-content: center; font-size: 1.3em; gap: 15px }
+  .line img { width: 183px }
+  p { text-align: center; margin: 27px auto 0; font-size: 27px; line-height: 1.18; font-weight: 500; letter-spacing: -.035em }
+  .postage { position: absolute; width: 178px; right: 30px; bottom: 23px }
+  .flight { position: absolute; bottom: 21px; left: -18px; width: 206px }
+</style>
+</head>
+<body>
+<article>
+  <header>
+    <div class="word"><img src="../../site/assets/mark.svg" alt="">Orangepost</div>
+    <div class="tag">OPEN SOURCE &nbsp;/&nbsp; MIT</div>
+  </header>
+  <h1><span class="line">Your <img src="../../site/assets/mascot.png" alt=""> email.</span>Your infrastructure.</h1>
+  <p>An open-source email API<br>for your Cloudflare account.</p>
+  <img class="postage" src="../../site/assets/postage.svg" alt="">
+  <svg class="flight" viewBox="0 0 345 215" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M-10 163C63 222 177 149 127 120C91 99 68 174 154 167C195 164 217 124 237 93" stroke-width="3" stroke-dasharray="7 8"/>
+    <g stroke-width="4">
+      <path fill="#faf8f1" d="M199 54 331 9 271 113 248 76 230 94 232 71Z"/>
+      <path fill="#ff601f" d="M232 71 331 9 248 76 230 94Z"/>
+      <path fill="currentColor" d="m230 94 18-18 7 11Z"/>
+    </g>
+  </svg>
+</article>
+</body>
+</html>

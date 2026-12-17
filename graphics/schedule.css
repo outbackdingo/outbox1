@@ -1,0 +1,50 @@
+.schedule .ss-stage {
+  background:white;
+  color:#191814;
+  font:500 14px/1.35 Geist, sans-serif;
+  letter-spacing:-.025em;
+  border-radius:0;
+}
+.header,.line,.choices,.field,.header span,.time,.success {
+  display:flex;
+  align-items:center;
+  gap:7px;
+}
+.header,.line { justify-content:space-between }
+.header {
+  height:50px;
+  padding:0 22px;
+  font-size:15px;
+  font-weight:620;
+  border-bottom:1px solid #e6e6e6;
+}
+.header span:last-child { font-size:13px;font-weight:500 }
+.draft,.line > span:not(.ss-button) {color:#707077}
+.done {color:#147046}
+.schedule .body {
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  padding:16px 22px 18px;
+  height:198px;
+  animation:arrive .32s cubic-bezier(.2,.8,.3,1) both;
+}
+@keyframes arrive {from{opacity:0;transform:translateY(5px)}}
+.schedule strong { font-size:16px;font-weight:610 }
+.field {height:36px;border:1px solid #dddde0;border-radius:7px;padding:0 10px}
+.field svg {color:#77777f}
+.schedule .ss-seg__option {font-size:13px}
+.schedule .ss-seg__option[data-on] {color:#171719}
+.schedule .ss-button {font:500 13px Geist,sans-serif;letter-spacing:-.02em}
+.schedule .ss-button[data-variant=primary] {color:#171410;font-weight:610}
+.schedule .ss-button[data-inactive] {opacity:.46;transition:opacity .2s}
+.schedule .time {font-size:13px;height:18px}
+.line:last-child {height:32px}
+.schedule .ss-ground {background:white;border-radius:0}
+.done,.value,.time,.success {animation:arrive .24s ease-out both}
+.schedule .leaving {animation:leave .16s ease-in both}
+@keyframes leave {to{opacity:0;transform:translateY(-4px)}}
+.line > span.success {font-size:13px}
+.schedule .choices .ss-button {padding-right:11px}
+.schedule .done {width:86px;justify-content:flex-end}
+@media(prefers-reduced-motion:reduce){.schedule .body,.schedule *{animation:none}}

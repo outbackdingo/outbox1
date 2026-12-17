@@ -1,0 +1,97 @@
+{
+  "name": "outbox1",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Open-source, Resend-compatible email API you deploy to your own Cloudflare account.",
+  "license": "MIT",
+  "repository": { "type": "git", "url": "git+https://github.com/0xpratzyy/orangepost.git" },
+  "homepage": "https://github.com/0xpratzyy/orangepost#readme",
+  "bugs": { "url": "https://github.com/0xpratzyy/orangepost/issues" },
+  "engines": { "node": ">=22.6" },
+  "type": "module",
+  "scripts": {
+    "setup": "node scripts/setup.mjs",
+    "setup:local": "node scripts/setup.mjs --local",
+    "dev": "npm run build:dashboard && wrangler dev",
+    "dev:dashboard": "vite --config dashboard/vite.config.ts",
+    "build": "npm run build:dashboard",
+    "build:dashboard": "vite build --config dashboard/vite.config.ts",
+    "db:migrate:local": "wrangler d1 migrations apply DB --local",
+    "db:migrate": "wrangler d1 migrations apply DB --remote",
+    "deploy": "npm run build:dashboard && npm run db:migrate && wrangler deploy",
+    "test": "node --experimental-strip-types --test src/worker/lib/*.test.ts dashboard/src/components/editor/*.test.ts",
+    "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p dashboard/tsconfig.json"
+  },
+  "dependencies": {
+    "hono": "^4.13.23",
+    "postal-mime": "^4.2.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261201.1",
+    "@fontsource-variable/geist": "^5.3.0",
+    "@fontsource-variable/geist-mono": "^5.3.0",
+    "@phosphor-icons/react": "^2.1.10",
+    "@tailwindcss/vite": "^4.3.5",
+    "@tiptap/extension-image": "^3.35.2",
+    "@tiptap/extension-text-align": "^3.35.2",
+    "@tiptap/extension-text-style": "^3.35.2",
+    "@tiptap/extensions": "^3.35.2",
+    "@tiptap/pm": "^3.35.2",
+    "@tiptap/react": "^3.35.2",
+    "@tiptap/starter-kit": "^3.35.2",
+    "@tiptap/suggestion": "^3.35.2",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1",
+    "wrangler": "^4.170.0"
+  },
+  "cloudflare": {
+    "bindings": {
+      "ADMIN_TOKEN": {
+        "description": "Your dashboard sign-in and admin API token. Generate one with `openssl rand -hex 32`. Must be at least 32 characters."
+      },
+      "PUBLIC_URL": {
+        "description": "Optional. The https URL of this Worker, for example `https://orangepost.example.com`. Leave empty and it is learned from your first visit."
+      },
+      "UNSUB_SECRET": {
+        "description": "Optional. Signs unsubscribe and tracking links. Leave empty and a random secret is generated once and stored in the database. Never rotate it: old links stop working."
+      },
+      "ADMIN_EMAIL": {
+        "description": "Optional. Where pause alerts are emailed. You can also set it later on the dashboard **Settings** page."
+      },
+      "TRACK_OPENS": {
+        "description": "`true` or `false`. Adds an open-tracking pixel to emails."
+      },
+      "TRACK_CLICKS": {
+        "description": "`true` or `false`. Rewrites links for click tracking."
+      },
+      "UNSUBSCRIBE_MAILTO": {
+        "description": "Optional second List-Unsubscribe value (a mailbox). Leave empty unless that mailbox is actually read."
+      },
+      "CF_API_TOKEN": {
+        "description": "Optional. A Cloudflare API token (Account Settings Read, Zone Read, DNS Read, Email Sending Write, Queues Write) that lets the dashboard onboard sending domains. You can also paste one later in Settings, Advanced."
+      },
+      "HARD_SUSPEND": {
+        "description": "`true` makes a Suspended health level block transactional mail too, not only broadcasts. Default `false`."
+      },
+      "DB": {
+        "description": "D1 database for emails, contacts, broadcasts and settings. Migrations run during deploy."
+      },
+      "WEBHOOK_QUEUE": {
+        "description": "Queue for outgoing webhook deliveries. Keep the default name `outbox-webhooks`."
+      },
+      "EMAIL": {
+        "description": "Cloudflare Email Service send binding. Onboard your sending domain in the dashboard under Email Service after deploy."
+      },
+      "EVENTS_QUEUE": {
+        "description": "Queue that receives Email Sending delivery events. Keep the default name `outbox-events`, then subscribe it to your sending domain after deploy (see the README)."
+      }
+    }
+  }
+}

@@ -1,0 +1,76 @@
+/* Eager styles for EmailStylesFields / BlockAttributes (dark app chrome). Scoped under .oxf. */
+
+.oxf { display: flex; flex-direction: column; }
+.oxf[aria-disabled="true"] { opacity: 0.5; pointer-events: none; }
+.oxf-row {
+  display: grid; grid-template-columns: 96px minmax(0, 1fr); align-items: center; gap: 12px;
+  min-height: 40px; padding: 4px 0; border-top: 1px solid var(--line);
+}
+.oxf-row:first-child { border-top: 0; }
+.oxf-row[data-align="start"] { align-items: start; }
+.oxf-label { font-size: 12.5px; color: var(--muted); }
+.oxf-control { display: flex; align-items: center; gap: 8px; min-width: 0; flex-wrap: wrap; }
+.oxf-input-wrap { position: relative; flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.oxf-input { height: 28px; font-size: 12.5px; padding: 0 8px; width: 100%; }
+.oxf-err { font-size: 11.5px; color: var(--danger); margin-top: 4px; }
+.oxf-pair { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; width: 100%; }
+.oxf-pair > .oxf-color { flex: 1 1 140px; }
+.oxf-note { font-size: 12px; color: var(--faint); }
+.oxf-note-row { padding: 10px 0 4px; border-top: 1px solid var(--line); margin: 0; line-height: 1.5; }
+.oxf-row + .oxf-note-row { border-top: 1px solid var(--line); }
+.oxf-head + .oxf-note-row { border-top: 0; }
+.oxf-foot { padding-top: 8px; border-top: 1px solid var(--line); margin-left: -10px; }
+
+.oxf-head { display: flex; align-items: center; justify-content: space-between; height: 32px; margin-bottom: 2px; }
+.oxf-head-title { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: var(--fg); }
+.oxf-head-title svg { color: var(--muted); }
+.oxf-head-actions { display: inline-flex; align-items: center; gap: 2px; margin-right: -8px; }
+
+/* colour */
+.oxf-color { position: relative; display: inline-flex; align-items: center; gap: 6px; min-width: 0; flex: 1; }
+.oxf-color .oxf-input-wrap { max-width: 104px; }
+.oxf-swatch {
+  width: 22px; height: 22px; flex: none; border-radius: 6px; border: 0; padding: 0; cursor: pointer;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+  transition: transform var(--t-fast) var(--ease);
+}
+.oxf-swatch:active { transform: scale(0.94); }
+/* a near-black swatch disappears into the dark chrome without a stronger ring */
+.oxf-swatch[data-dark] { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.34); }
+.oxf-reset { height: 22px; padding: 0 8px; border-radius: 6px; border: 0; background: var(--active); color: var(--muted); font-size: 11.5px; cursor: pointer; }
+.oxf-reset:hover { color: var(--fg); }
+.oxf-pop {
+  position: absolute; z-index: 30; top: calc(100% + 6px); left: 0; padding: 8px;
+  background: var(--raised); border: 1px solid var(--line-strong); border-radius: 12px; box-shadow: var(--shadow-pop);
+}
+.oxf-swatches { display: grid; grid-template-columns: repeat(4, 22px); gap: 6px; }
+.oxf-chip {
+  width: 22px; height: 22px; border-radius: 6px; border: 0; padding: 0; cursor: pointer; position: relative;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+}
+.oxf-chip[data-on] { outline: 2px solid var(--accent); outline-offset: 2px; }
+.oxf-chip-custom { display: grid; place-items: center; background: var(--active); overflow: hidden; }
+.oxf-chip-custom::after { content: "+"; color: var(--muted); font-size: 14px; line-height: 1; pointer-events: none; position: absolute; }
+.oxf-chip-custom input { opacity: 0; position: absolute; inset: 0; width: 100%; height: 100%; cursor: pointer; border: 0; padding: 0; }
+
+/* range */
+.oxf-range-row { display: inline-flex; align-items: center; gap: 10px; flex: 1 1 140px; min-width: 0; }
+.oxf-val { font-size: 12px; color: var(--fg-2); min-width: 40px; text-align: right; }
+.oxf-range { -webkit-appearance: none; appearance: none; flex: 1; min-width: 64px; height: 16px; background: transparent; cursor: pointer; }
+.oxf-range::-webkit-slider-runnable-track { height: 2px; border-radius: 2px; background: linear-gradient(to right, var(--fg-2) var(--p), var(--active) var(--p)); }
+.oxf-range::-moz-range-track { height: 2px; border-radius: 2px; background: var(--active); }
+.oxf-range::-moz-range-progress { height: 2px; border-radius: 2px; background: var(--fg-2); }
+.oxf-range::-webkit-slider-thumb {
+  -webkit-appearance: none; width: 12px; height: 12px; margin-top: -5px; border-radius: 999px; background: var(--fg);
+  border: 0; transition: transform var(--t-fast) var(--ease);
+}
+.oxf-range::-moz-range-thumb { width: 12px; height: 12px; border-radius: 999px; background: var(--fg); border: 0; }
+.oxf-range:active::-webkit-slider-thumb { transform: scale(1.15); }
+.oxf-range:focus-visible { outline: none; }
+.oxf-range:focus-visible::-webkit-slider-thumb { outline: 2px solid var(--line-focus); outline-offset: 2px; }
+
+/* image upload (block settings) */
+.oxf-upload { display: inline-flex; align-items: center; gap: 10px; flex-wrap: wrap; min-width: 0; }
+.oxf-upload-busy { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); }
+.oxf-upload-busy .ox-upbar { width: 120px; }
+.oxf-upload-err { font-size: 11.5px; color: var(--danger); }

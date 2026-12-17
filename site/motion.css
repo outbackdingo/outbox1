@@ -1,0 +1,252 @@
+/* A fine stationery dot grid. The paper itself stays opaque. */
+:root{
+  --dot:rgba(86,61,27,.077);
+  --stock:radial-gradient(circle,var(--dot) .75px,transparent .95px) 0 0 / 16px 16px;
+  background:var(--stock),var(--paper);
+}
+#deploy{--dot:#6f1e0025;background:var(--stock),var(--orange)}
+.invoice{--dot:#4a32150c;background:var(--stock),#f0ede4}
+.receipt{--dot:#79563419;background:var(--stock),#fffdf7}
+
+/* The two folds share the same seam. The animation on the wrapper
+   also releases the page if the deferred script fails to load. */
+.splash{display:none}
+.intro .splash{
+  position:fixed;inset:0;z-index:3;display:grid;place-items:center;isolation:isolate;
+  overflow:hidden;cursor:pointer;animation:uncover 1.72s both;
+}
+.fold{
+  position:absolute;inset:-1px;--dot:#7830002b;
+  background:var(--stock),var(--orange);
+}
+.bottom{
+  clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%);
+  animation:open-bottom .68s 1s cubic-bezier(.7,0,.18,1) both;
+}
+.bottom:before,.bottom:after,.top:after{
+  content:"";position:absolute;inset:0;background:#b73204;opacity:.45;
+}
+.bottom:before{clip-path:polygon(0 100%,45% 50%,45% 50.3%,.3% 100%)}
+.bottom:after{clip-path:polygon(100% 100%,55% 50%,55% 50.3%,99.7% 100%)}
+.top{
+  background-color:#ff712f;
+  clip-path:polygon(0 0,100% 0,100% .4%,50% 56.5%,0 .4%);
+  animation:open-top .64s .92s cubic-bezier(.7,0,.18,1) both;
+}
+.top:after{clip-path:polygon(0 .1%,50% 56.1%,100% .1%,100% 100%,0 100%)}
+.seal{
+  position:relative;width:clamp(140px,min(27vw,30vh),245px);
+  animation:peel .51s .92s cubic-bezier(.6,0,.5,1) both;
+}
+.ticket{
+  width:100%;aspect-ratio: .88;display:flex;flex-direction:column;justify-content:center;align-items:center;
+  background:var(--paper);transform:rotate(-9deg);color:var(--ink);
+  mask:radial-gradient(circle at 50% 0,transparent 3px,#111 3.5px) 0 0/5% 100%,
+       radial-gradient(circle at 50% 100%,transparent 3px,#111 3.5px) 0 0/5% 100%,
+       radial-gradient(circle at 0 50%,transparent 3px,#111 3.5px) 0 0/100% 4.545%,
+       radial-gradient(circle at 100% 50%,transparent 3px,#111 3.5px) 0 0/100% 4.545%;
+  mask-composite:intersect;
+  animation:arrive .58s cubic-bezier(.19,1.3,.26,1) both;
+}
+.ticket:before{content:"";position:absolute;inset:7%;border:1px solid var(--ink)}
+.ticket img{width:69%;height:auto;margin:8% 0 3%}
+.ticket strong{font-size:clamp(20px,min(3.5vw,3.9vh),32px);font-weight:790;letter-spacing:-.065em}
+.ticket span{font:650 clamp(9px,min(1.5vw,1.65vh),13px) var(--mono);letter-spacing:.2em}
+.cancel{
+  position:absolute;left:24%;bottom:-15%;width:145%;height:auto;
+  transform-origin:77% 50%;animation:cancel .32s .47s cubic-bezier(.3,.9,.2,1) both;
+}
+@keyframes arrive{from{transform:translate(-14vw,20vh) rotate(-34deg) scale(.55);opacity:0}}
+@keyframes cancel{
+  0%{opacity:0;transform:rotate(-18deg) scale(2.8)}
+  48%{opacity:1;transform:rotate(-16deg) scale(.94)}
+  100%{opacity:1;transform:rotate(-16deg)}
+}
+@keyframes open-top{to{transform:translateY(-59%)}}
+@keyframes open-bottom{to{transform:translateY(101%)}}
+@keyframes peel{to{transform:translateY(-85vh) rotate(16deg)}}
+@keyframes uncover{0%,99%{visibility:visible}100%{visibility:hidden}}
+/* Separate the entrance from the cover so it can finish after the folds open. */
+.clouds{display:none}
+@keyframes surface{
+  from{transform:translateY(calc(var(--horizon) * .8)) scale(.968);opacity:0}
+  21%{opacity:1}
+  to{transform:none;opacity:1}
+}
+@keyframes lift-mask{
+  from{mask-position:0 82%}
+  76%{mask-position:0 calc(78% + var(--horizon) * .76)}
+  to{mask-position:0 0}
+}
+@keyframes part{
+  from{transform:translateY(calc(var(--horizon) * -.24))}
+  to{transform:none}
+}
+@keyframes bank-slide{
+  from{translate:var(--inward) 0;scale:1.12}
+  to{translate:0 0;scale:1}
+}
+@keyframes recede{to{transform:translateY(30%);opacity:0}}
+@keyframes settle{from{opacity:0;transform:translateY(14px)}}
+@keyframes peek{from{opacity:0;transform:translateY(60%) rotate(-4deg)}to{opacity:1}}
+@keyframes drift{to{transform:translateY(-5%) rotate(3deg)}}
+@keyframes breeze{to{transform:scale(1.022) translateX(-.35%)}}
+@keyframes clear-sky{to{opacity:0}}
+@media(prefers-reduced-motion:no-preference){
+  .intro .hero h1,.intro .hero p,.intro .actions{animation:settle .45s 1.02s var(--ease) backwards}
+  .intro .hero p{animation-delay:1.09s}
+  .intro .actions{animation-delay:1.15s}
+  .rising{--lift-delay:0s;--lift:1.38s var(--lift-delay) cubic-bezier(.33,.16,.19,1) backwards}
+  .rising.with-cover{--lift-delay:1.18s}
+  .rising .stage{animation:surface var(--lift)}
+  .rising .screenshot{
+    mask-image:linear-gradient(black 40%,transparent 50%);
+    mask-size:100% 260%;
+    animation:lift-mask var(--lift);
+  }
+  .rising .mascot{animation:peek .74s calc(var(--lift-delay) + .55s) var(--ease) backwards}
+  .showcase{--horizon:35vh}
+  .clouds{
+    display:block;position:absolute;pointer-events:none;z-index:1;
+    width:100vw;left:50%;translate:-50% -80%;height:min(28vw,470px);
+    top:var(--horizon);
+  }
+  .banks{
+    position:absolute;inset:0;
+    background:linear-gradient(transparent 75%,#fff7ef 87%);
+    mask-image:linear-gradient(transparent 8%,black 32% 79%,transparent 99%);
+  }
+  .banks:before,.banks:after{
+    content:"";position:absolute;bottom:0;width:76%;height:100%;
+    background:url(assets/airmail.webp) right bottom/180% auto no-repeat;
+    filter:url(#cloud-alpha);mask-image:linear-gradient(90deg,transparent,black 20% 85%,transparent);
+  }
+  .banks:before{left:-10%;transform:scaleX(-1);--inward:12%}
+  .banks:after{right:-11%;width:83%;--inward:-13%}
+  .rising .banks{animation:part var(--lift)}
+  .rising .banks:before,.rising .banks:after{animation:bank-slide var(--lift)}
+  .showcase:focus-within .clouds{visibility:hidden}
+  .mascot{animation:drift 3.6s ease-in-out alternate infinite}
+  .sky:before,.sky:after{transform-origin:50% 65%;animation:breeze 9s ease-in-out alternate infinite}
+  @supports (animation-timeline:scroll()){
+    .clouds{animation:recede linear both;animation-timeline:scroll(root);animation-range:0 32vh}
+    .sky:after{animation:breeze 9s ease-in-out alternate infinite,clear-sky linear both;animation-timeline:auto,scroll(root);animation-range:normal,0 26vh}
+  }
+}
+@media(prefers-reduced-motion:reduce){.sky:after{display:none}}
+@supports not (animation-timeline:scroll()){
+  .sky:after,.clouds{display:none}
+  .rising .clouds{display:block;animation:clear-sky .48s calc(var(--lift-delay) + .9s) both}
+}
+
+/* The footer doubles as an inbox. Each subject is a real link. */
+footer{
+  --dot:#fff8d711;--line:#fff6d622;--dim:#aaa79d;--paper:#faf8f1;
+  color:var(--paper);background:var(--stock),#191814;
+  padding:clamp(60px,7vw,112px) 0 34px;
+}
+footer :focus-visible{outline-color:#ff8956;outline-offset:1px}
+.signature,.inbox-bar,.signoff,.folders,footer button,.signoff a,.mail a,.mail li{
+  display:flex;align-items:center;
+}
+.signature,.inbox-bar,.signoff{justify-content:space-between}
+.signature{margin-bottom:clamp(40px,5vw,84px)}
+.signature .brand{font-size:clamp(44px,7.1vw,108px);line-height:1;letter-spacing:-.045em;gap:.12em}
+.signature .brand img{width:1.22em;height:auto}
+footer button,.signoff a{gap:8px}
+.replay{font-size:15px;border:1px solid #ffffff45;border-radius:24px;padding:10px 17px}
+.replay svg{transition:transform .5s var(--ease)}
+.replay:hover svg{transform:rotate(-300deg)}
+.replay:hover{background:#fff1}
+.inbox-bar{border-bottom:1px solid var(--line);padding:0 0 16px}
+.folders{gap:12px}
+.folders button{padding:9px 14px;border-radius:9px;font-weight:550;color:var(--dim)}
+.folders svg,.star svg{width:19px;height:19px;fill:none}
+.folders button[aria-pressed=true]{color:var(--paper);background:#ffffff12}
+#unread{color:var(--orange);font:600 .87em var(--mono);margin-left:2px}
+#unread:empty{display:none}
+#read,.signoff,.empty{font-size:14px;color:var(--dim)}
+#read:hover,.signoff a:hover,.folders button:hover{color:var(--paper)}
+.mail{padding:0;margin:0}
+.mail li{border-bottom:1px solid var(--line);position:relative;transition:background .2s}
+.mail li[hidden]{display:none}
+.mail li:hover,.mail li:focus-within{background:#fffcf60a}
+.mail a{flex:1;gap:20px;min-width:0;padding:23px 12px 23px 8px;font-size:17px}
+.mail strong{flex:0 0 22%;font-weight:630}
+.mail b{font-weight:560}
+.mail i{font-style:normal;color:var(--dim)}
+.mail i:before{content:" — "}
+.mail a>span{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.mail a>svg{margin-left:auto;flex:none;color:var(--dim);transition:transform .28s var(--ease)}
+.mail a:hover>svg{transform:translateX(4px);color:var(--orange)}
+.mail li:before{content:"";width:7px;height:7px;border-radius:50%;margin:0 5px 0 12px;background:var(--orange)}
+.mail .read:before{background:transparent}
+.mail .read :is(b,strong){font-weight:430;color:var(--dim)}
+.star{justify-content:center;width:46px;height:46px;color:var(--dim)}
+.star:hover,.star[aria-pressed=true]{color:var(--orange)}
+.star[aria-pressed=true] svg{fill:currentColor;animation:favorite .32s var(--ease)}
+@keyframes favorite{50%{transform:rotate(18deg) scale(1.32)}}
+.empty{padding:44px 0;text-align:center;border-bottom:1px solid var(--line)}
+.signoff{padding-top:32px}
+.signoff small{font-size:inherit}
+.signoff small a{display:inline}
+.signoff>a{font:500 12px var(--mono);letter-spacing:.04em;text-transform:uppercase}
+@media(max-width:680px){
+  .signature .brand{font-size:clamp(28px,7.5vw,44px)}
+  .replay{font-size:12px;padding:8px 10px;gap:5px}
+  .folders{gap:2px}
+  .folders button{font-size:14px;gap:5px;padding:8px}
+  .folders svg{width:15px;height:15px}
+  #read,.signoff,.signoff>a{font-size:12px}
+  .mail li:before{margin:0 0 0 3px}
+  .star{width:38px}
+  .mail a{display:grid;grid-template-columns:minmax(0,1fr) 18px;padding:14px 6px;gap:3px 10px;font-size:15px}
+  .mail a>svg{grid-column:2;grid-row:1/3}
+  .mail a>span{font-size:14px}
+  .mail b{font-weight:400;color:var(--dim)}
+  .mail i{display:none}
+  .signoff{gap:10px;flex-wrap:wrap}
+}
+@media(max-width:365px){
+  .folders button{font-size:13px;padding:7px}
+  .folders svg{display:none}
+  .replay{font-size:11px}
+  .signoff,.signoff>a{font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){
+  .intro .splash,.replay{display:none}
+}
+
+/* Mail press. All moving offsets use the same projection as the drawing. */
+#press{width:min(100%,390px);aspect-ratio:540/294;align-self:center;margin:auto 0;padding:4px 0 16px;box-sizing:content-box}
+#press svg{width:100%;height:auto;--top:#fffdf5;--side:#cec9ba;--edge:#302e29}
+#press .graphite{--top:#474640;--side:#302f2c}
+#press .steel{--top:#e1dfd6;--side:#aaa99e}
+#press .belt{--top:#68665f;--side:#484640}
+#press .orange{--top:#ff782e;--side:#ff601f}
+#press .paper{--top:white;--side:#dedbce}
+#press .iso-fill{fill:var(--side)}
+#press .iso-top{fill:var(--top)}
+#press .iso-shade{fill:#19181408}
+#press [data-shade="0"],#press [data-shade="1"]{fill:#19181429}
+#press .iso-line{stroke:var(--edge);fill:none;stroke-width:1.15;stroke-linejoin:round}
+#press .iso-crease,#press .iso-bevel{stroke-width:.65;opacity:.55}
+#press .belt .iso-line{stroke-width:.6}
+#press .letter{transform:translate(var(--input))}
+#press .postmark{opacity:0}
+#press .sent,#press .arrived{fill:#56534c}
+#press.running .letter{transform:translate(var(--output));animation:feed 1.4s var(--ease) both}
+#press.running .ram{animation:stamp 1.4s var(--ease)}
+#press.running .postmark{opacity:1;animation:ink .7s step-end}
+#press.running .sent,#press.running .arrived{fill:#ff7834;transition:fill .01s .2s}
+#press.running .arrived{transition-delay:1.39s}
+@keyframes feed{
+  0%,14%{transform:translate(var(--input))}
+  40%,65%{transform:translate(0,0)}
+  100%{transform:translate(var(--output))}
+}
+@keyframes stamp{
+  0%,40%,65%,100%{transform:translateY(0)}
+  50%,54%{transform:translate(var(--contact))}
+}
+@keyframes ink{from{opacity:0}to{opacity:1}}

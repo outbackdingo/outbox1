@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 365 162">
+  <defs>
+    <path id="a" d="M-56 0A56 56 0 0 1 56 0"/>
+    <path id="b" d="M-67 0A67 67 0 0 0 67 0"/>
+    <path id="wave" d="M1 0q24-11 48 0t48 0t48 0t48 0t48 0"/>
+    <pattern id="ink" width="7" height="5" patternUnits="userSpaceOnUse">
+      <rect width="7" height="5" fill="white"/>
+      <path d="M0 4h2m2-3h1" stroke="#555" stroke-width=".8"/>
+    </pattern>
+    <mask id="print"><rect width="365" height="162" fill="url(#ink)"/></mask>
+  </defs>
+  <g mask="url(#print)" fill="#1d1a16">
+    <g stroke="#1d1a16" stroke-width="3" fill="none">
+      <use href="#wave" y="41"/><use href="#wave" y="61"/><use href="#wave" y="81"/><use href="#wave" y="101"/><use href="#wave" y="121"/>
+    </g>
+    <g transform="translate(280 81)" font-family="Courier New,monospace" font-weight="bold" text-anchor="middle">
+      <g stroke="#1d1a16" fill="none"><circle r="76" stroke-width="4"/><circle r="71"/><circle r="50" stroke-width="2.5"/><path d="M-45 -18h90m-90 36h90" stroke-width="2.5"/></g>
+      <text font-size="17" letter-spacing="2"><textPath href="#a" startOffset="50%">ORANGEPOST</textPath></text>
+      <text font-size="16" letter-spacing="2"><textPath href="#b" startOffset="50%">AIR MAIL</textPath></text>
+      <text y="7" font-size="21" letter-spacing="1">SENT</text><circle cx="-61" r="3.5"/><circle cx="61" r="3.5"/>
+      <path d="M-7-32h14m-7-7v14m-7 7" stroke="#1d1a16" stroke-width="3"/>
+    </g>
+  </g>
+</svg>

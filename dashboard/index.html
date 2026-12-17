@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#09090a" />
+    <meta name="application-name" content="Orangepost" />
+    <meta name="apple-mobile-web-app-title" content="Orangepost" />
+    <meta name="robots" content="noindex,nofollow" />
+    <title>Orangepost</title>
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="icon" type="image/png" href="/favicon.png" sizes="32x32" />
+    <link rel="icon" type="image/svg+xml" href="/mark.svg" sizes="any" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <style>body{margin:0}html{background:#09090a;color:#ededef}html[data-theme=light]{background:#e9e9ec;color:#17171a}</style>
+    <script>try{var t=localStorage.getItem("outbox.theme");if(t==="light"||(t==="system"&&matchMedia("(prefers-color-scheme: light)").matches)){document.documentElement.dataset.theme="light";document.querySelector('meta[name="color-scheme"]').content="light"}}catch(e){}</script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

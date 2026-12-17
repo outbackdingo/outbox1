@@ -1,0 +1,38 @@
+name: Bug report
+description: Something in Orangepost does not work as documented.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what you got instead.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. POST /emails with ...
+        2. Open the dashboard at ...
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version or commit
+      placeholder: v0.1.0 or a commit SHA
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where it runs
+      options:
+        - Deployed to Cloudflare
+        - Local (wrangler dev)
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs or API response
+      description: Remove API keys, tokens and real email addresses before pasting.
+      render: shell

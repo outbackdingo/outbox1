@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Orangepost · Social preview</title>
+<style>
+  @font-face { font-family: Geist; src: url(../../site/assets/geist.woff2); font-weight: 100 900 }
+  * { box-sizing: border-box }
+  body { margin: 0; color: white; font-family: Geist, sans-serif }
+  article { width: 1200px; height: 630px; position: relative; overflow: hidden; isolation: isolate }
+  article, .clouds { background: #f26419 url(airmail.png) center/cover no-repeat }
+  .wordmark {
+    display: flex; position: absolute; top: 110px; width: 100%; justify-content: center;
+    align-items: center; font-size: 39px; letter-spacing: -.054em; gap: 9px; font-weight: 625;
+  }
+  .title { position: absolute; top: 187px; width: 100%; line-height: 1.15; text-align: center; font-size: 55px; font-weight: 465; letter-spacing: -.042em }
+  .dashboard {
+    width: 946px; position: absolute; top: 322px; left: 127px; overflow: hidden;
+    border-radius: 12px; box-shadow: 0 12px 44px #80320029, 0 0 0 1px #7939000f;
+  }
+  .dashboard img { width: 101.55%; margin: -.77%; display: block }
+  .mascot { position: absolute; top: 256px; left: 789px; width: 137px; transform: rotate(6deg) }
+  .clouds {
+    position: absolute; inset: 0;
+    mask-image: linear-gradient(to top, black 0%, transparent 5%),
+      radial-gradient(ellipse 18% 20% at 60% 105%, black 58%, transparent 98%),
+      radial-gradient(ellipse 21% 26% at 6% 107%, black 50%, transparent 90%),
+      radial-gradient(ellipse 20% 39% at 95% 116%, black 55%, transparent 98%);
+  }
+</style>
+</head>
+<body>
+<article>
+  <div class="wordmark">
+    <svg width="52" height="39" viewBox="0 0 48 36">
+      <g transform="skewX(-12) translate(7 1)">
+        <rect width="39" height="32" y="1" rx="8" fill="white"/>
+        <path d="M4 10 17 20Q19.5 22 22 20L35 10M15.5 9.5v2.2m8-2.2v2.2" stroke="#f35b13" stroke-width="3.3" fill="none" stroke-linecap="round"/>
+      </g>
+    </svg>
+    Orangepost
+  </div>
+  <div class="title">Your email. Your infrastructure.</div>
+  <img class="mascot" src="../../site/assets/mascot.png" alt="">
+  <div class="dashboard"><img src="../screenshots/overview-light.png" alt="Dashboard overview with example delivery data"></div>
+  <div class="clouds"></div>
+</article>
+</body>
+</html>

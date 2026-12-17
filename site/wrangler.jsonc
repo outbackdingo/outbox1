@@ -1,0 +1,17 @@
+// Landing page for Orangepost. Static files only, no Worker code.
+// Preview locally: npx wrangler dev --config site/wrangler.jsonc
+// Deploy:          npx wrangler deploy --config site/wrangler.jsonc
+// These domains serve the project website only. Self-hosted email uses ../wrangler.jsonc.
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "orangepost-site",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "routes": [
+    { "pattern": "orangepost.xyz/*", "zone_name": "orangepost.xyz" },
+    { "pattern": "www.orangepost.xyz/*", "zone_name": "orangepost.xyz" }
+  ],
+  "assets": {
+    "directory": "."
+  }
+}

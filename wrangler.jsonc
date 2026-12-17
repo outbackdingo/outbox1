@@ -1,0 +1,87 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "outbox1",
+  "main": "src/worker/index.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": { "enabled": true },
+
+  // Cloudflare Email Service. Restrict senders with "allowed_sender_addresses" if you like.
+  "send_email": [{ "name": "EMAIL" }],
+
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "outbox",
+      // Placeholder. The Deploy to Cloudflare button replaces it; for CLI deploys `npm run setup`
+      // (or `npx wrangler d1 create outbox`) writes the real id here.
+      "database_id": "de8f4f63-c985-4c4e-87f5-fc97691542b9",
+      "migrations_dir": "migrations"
+    }
+  ],
+
+  "queues": {
+    "producers": [
+      { "binding": "WEBHOOK_QUEUE", "queue": "outbox-webhooks" },
+      // Not used for sending. Declaring it lets wrangler (and the Deploy button) create outbox-events,
+      // because a queue that only has a consumer is never created automatically.
+      { "binding": "EVENTS_QUEUE", "queue": "outbox-events" }
+    ],
+    "consumers": [
+      // Subscribe this queue to "Email Sending" events for each sending domain (dashboard > Queues > Subscriptions).
+      { "queue": "outbox-events", "max_batch_size": 50, "max_retries": 5, "dead_letter_queue": "outbox-events-dlq" },
+      // Outgoing webhook deliveries, retried with backoff.
+      { "queue": "outbox-webhooks", "max_batch_size": 25, "max_retries": 8, "dead_letter_queue": "outbox-webhooks-dlq" }
+    ]
+  },
+
+  // Every minute: scheduled emails, broadcast launches and batches, imports, health; daily work is gated inside.
+  "triggers": { "crons": ["* * * * *"] },
+
+  // Dashboard (built by Vite). API paths are handled by the Worker first.
+  "assets": {
+    "directory": "./dashboard/dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": [
+      "/emails*",
+      "/audiences*",
+      "/broadcasts*",
+      "/automations*",
+      "/events*",
+      "/chatgpt*",
+      "/templates*",
+      "/assets*",
+      "/suppressions*",
+      "/api-keys*",
+      "/webhooks*",
+      "/domains*",
+      "/stats*",
+      "/contacts*",
+      "/segments*",
+      "/topics*",
+      "/contact-properties*",
+      "/settings*",
+      "/logs*",
+      "/usage*",
+      "/t/*",
+      "/u/*",
+      "/a/*",
+      "/health"
+    ]
+  },
+
+  "vars": {
+    // Public URL of this deployment (tracking and unsubscribe links). Leave empty to learn it from your first visit.
+    "PUBLIC_URL": "https://orangepost.optimcloud.com",
+    "TRACK_OPENS": "false",
+    "TRACK_CLICKS": "false",
+    // Pause alerts (and later the daily digest) are emailed here. The dashboard Settings page value overrides it.
+    "ADMIN_EMAIL": "admin@optimcloud.com",
+    // Optional second List-Unsubscribe value (an address). Leave empty unless that mailbox is actually processed.
+    "UNSUBSCRIBE_MAILTO": "unsubscribe@optimcloud.com",
+    // "true": a Suspended health level also blocks transactional mail, not only broadcasts.
+    "HARD_SUSPEND": "false"
+  }
+  // Secret: ADMIN_TOKEN. The Deploy button asks for it; on the CLI use `wrangler secret put ADMIN_TOKEN`.
+}
